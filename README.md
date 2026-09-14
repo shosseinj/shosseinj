@@ -60,12 +60,3 @@ My current work focuses on connecting research in efficient and robust neural mo
 
 For academic collaboration or PhD-related discussion, please contact me through GitHub or the contact information included in my application materials.
 
-
-
-## Using This Profile
-
-This repository supplies the README displayed on the GitHub profile; it is documentation rather than an installable project. The project links above lead to the corresponding source code, setup instructions, research status, and provenance notes. For a technical review, begin with the research repositories and read each project together with its experiment configuration and limitations.
-
-## Profile Goal
-
-The profile is intended to provide a compact, evidence-based overview of research interests and selected implementation work for academic applications. Repository descriptions distinguish original experiments from adaptations, collaborative work, and upstream-derived code.
