@@ -1,62 +1,34 @@
 # Hossein Jafari
 
-I am an AI researcher and engineer working across computer vision, medical image analysis, efficient deep learning, spiking neural networks, and real-time AI systems. My work combines model development with practical deployment, from controlled neural-network experiments to GPU-accelerated video analytics and edge-oriented applications.
+I’m an AI researcher and engineer working on spiking neural networks, energy systems and medical imaging. I’m exploring whether a spiking network can match a conventional model’s forecasting accuracy while using less energy per prediction on the same hardware.
 
-I am interested in PhD opportunities in machine learning, computer vision, medical AI, neuromorphic and energy-efficient computing, edge AI, and related areas.
+## Spiking neural networks
 
-## Research Interests
+My [Spiking ConvNeXt](https://github.com/shosseinj/SpikingConvNeXt) experiments start from pretrained weights and use timing and sparsity penalties during training. In a separate [time-to-first-spike implementation](https://github.com/shosseinj/SNN-only-Convnext), each neuron fires at most once.
 
-- Computer vision and deep learning
-- Medical image analysis and segmentation
-- Spiking neural networks and time-to-first-spike (TTFS) encoding
-- Efficient and robust neural architectures
-- Edge AI and embedded inference
-- Real-time video analytics
-- AI agents and applied language-model systems
+The [evaluation code](https://github.com/shosseinj/SNN-only-Convnext/blob/main/evaluator.py) counts spikes and estimates synaptic operations. Measuring energy per inference on hardware is the next step.
 
-## Selected Research Projects
+## Forecasting and building control
 
-### [RFG-MSCB](https://github.com/shosseinj/RFG-MSCB)
-Research on colorectal polyp segmentation using a ConvNeXt-Tiny U-shaped architecture with frequency-aware bottleneck enhancement and residual frequency-guided multi-scale refinement. The repository contains the manuscript, experimental documentation, ablation material, and supporting figures.
+**[How reliable are load forecasts during peak hours?](https://github.com/shosseinj/probabilistic-load-forecasting)**
 
-### [ConvNeXt U-Net for Polyp Segmentation](https://github.com/shosseinj/Convnext-unet)
-Experimental framework for medical image segmentation with a ConvNeXt encoder, U-Net-style decoding, controlled ablation studies, multi-dataset evaluation, and qualitative analysis tools.
+I tested one-hour-ahead forecasts on four weeks of appliance readings from one home in Belgium. The rolling prediction intervals covered **94.3%** of all 672 observations, but only **68.9%** of the 61 high-load hours.
 
-### [TTFS ConvNeXt](https://github.com/shosseinj/ConvNeXt)
-Experiments on adapting ConvNeXt-style architectures to time-to-first-spike representations, including temporal design choices, sparsity/SynOps analysis, ablations, and CIFAR-oriented evaluation.
+[![Six days of appliance energy readings. Orange dots mark hours when usage exceeded the forecast interval.](assets/load-forecast.svg)](https://github.com/shosseinj/probabilistic-load-forecasting/blob/main/results/intervals.csv)
 
-### [Pure TTFS Spiking ConvNeXt](https://github.com/shosseinj/SNN-only-Convnext)
-A discrete-time, first-spike-only ConvNeXt research implementation for studying TTFS coding, event sparsity, temporal delays, and computational cost proxies.
+<sub>Six days of hourly readings from [Luis Candanedo’s UCI dataset](https://doi.org/10.24432/C5VC8G) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Forecasts](https://github.com/shosseinj/probabilistic-load-forecasting/blob/main/results/intervals.csv) · [Backtest code](https://github.com/shosseinj/probabilistic-load-forecasting/blob/main/study.py)</sub>
 
-### [Lung CT Analysis](https://github.com/shosseinj/lung_clinic_sharif)
-Medical imaging experiments involving lung CT processing, image registration, lobe-oriented analysis, and air-trapping-related measurements.
+| Project | Experiment |
+| :--- | :--- |
+| [Event-triggered HVAC](https://github.com/shosseinj/event-triggered-hvac) | With 10% simulated packet loss, a prediction-based trigger [attempted transmission](https://github.com/shosseinj/event-triggered-hvac/blob/main/results/summary.csv) once every eight samples on average. |
+| [Sensor fusion](https://github.com/shosseinj/building-sensor-fusion) | Injected faults into measured room temperatures to test when a Kalman filter should reject a reading. |
+| [Microgrid control](https://github.com/shosseinj/building-microgrid-mpc) | Simulated how an 8 kW grid limit changes battery and chilled-water storage schedules under predictive control. |
+| [Thermal storage test bench](https://github.com/shosseinj/pcm-testbench) | Replayed simulated sensor currents in C, then checked temperature errors and energy balance in Python. |
 
-## Selected Engineering Projects
+## Medical imaging and video
 
-### [DeepStream Multi-Camera Analytics](https://github.com/shosseinj/deepstream_mediamtx)
-GPU-accelerated multi-camera video analytics built around NVIDIA DeepStream, FastAPI, MediaMTX, RTSP/WebRTC streaming, event generation, and configurable inference tasks.
+- **[Swin-Tempo](https://ieeexplore.ieee.org/document/11845692)** — Our paper on detecting lung nodules by treating successive CT slices as a video sequence.
+- **[ConvNeXt U-Net](https://github.com/shosseinj/Convnext-unet)** — Polyp segmentation experiments with multi-dataset evaluation and frame-by-frame video inference.
+- **[Multi-camera video analytics](https://github.com/shosseinj/deepstream_mediamtx)** — I use NVIDIA DeepStream to batch inference across cameras and MediaMTX to deliver separate WebRTC streams.
 
-### [Video Detection and Segmentation](https://github.com/shosseinj/video_detection)
-Video object detection and segmentation experiments combining YOLO, Segment Anything, and SAM2-style temporal mask propagation.
-
-### [Fire and Smoke Detection](https://github.com/shosseinj/fire_smoke_detection)
-A real-time incident-processing service for fire/smoke analytics with asynchronous video finalization and API-based status reporting.
-
-### [Iranian License Plate Recognition](https://github.com/shosseinj/iranian_plate_recognition)
-A FastAPI-based image and folder processing pipeline for Iranian license-plate detection and OCR using local deep-learning models.
-
-## Technical Areas
-
-**Machine Learning:** PyTorch, deep learning, CNNs, ConvNeXt, U-Net, object detection, segmentation, SNNs, TTFS, model evaluation and ablation studies  
-**Computer Vision:** OpenCV, YOLO, SAM/SAM2, medical image processing, video analytics, tracking and OCR  
-**AI Systems:** NVIDIA DeepStream, CUDA/GPU inference, FastAPI, RTSP, WebRTC, MediaMTX, Docker and asynchronous backends  
-**Research Practice:** controlled experiments, multi-seed evaluation, reproducible protocols, quantitative/qualitative analysis and LaTeX manuscript preparation
-
-## Current Direction
-
-My current work focuses on connecting research in efficient and robust neural models with practical AI systems. I am particularly interested in research where computer vision, medical imaging, neuromorphic computing, or edge intelligence can be studied experimentally and translated into deployable systems.
-
-## Contact
-
-For academic collaboration or PhD-related discussion, please contact me through GitHub or the contact information included in my application materials.
-
+I welcome collaborations on neuromorphic forecasting, embedded inference and industrial sensing.
