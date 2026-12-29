@@ -3,9 +3,7 @@
 **AI researcher and electrical engineer** · PhD student at the University of Seville  
 [University email](mailto:seyjaf@alum.us.es) · [LinkedIn](https://www.linkedin.com/in/jafari-hossein/) · [Research code](https://github.com/shosseinj?tab=repositories)
 
-I started out processing video on an FPGA. Today I work on spiking neural networks, medical imaging and control.
-
-**Can a spiking network predict a building’s electricity demand as accurately as a conventional model while using less energy per forecast?**
+I work on spiking neural networks, medical imaging and building energy systems. I’ve also worked on FPGA video processing. I’m now studying the trade-off between forecast accuracy and energy per prediction.
 
 [Publications](#publications) · [Forecasting](#neuromorphic-forecasting) · [Energy and control](#energy-and-control) · [Imaging](#medical-imaging) · [Decision support](#decision-support) · [Engineering](#engineering)
 
@@ -25,18 +23,16 @@ I started out processing video on an FPGA. Today I work on spiking neural networ
 
 ## Neuromorphic forecasting
 
-I compared six neural models and two baselines on four weeks of [household appliance data](https://doi.org/10.24432/C5VC8G). The neural models used 24 hours of readings to predict the next hour.
+I used 24 hours of [appliance readings](https://doi.org/10.24432/C5VC8G) from one home to forecast the next hour. Across four weeks, the temporal convolutional network had the lowest MAE (163.8 Wh). During the 52 high-load hours, the previous reading was a better forecast than any of the six neural models (736.0 Wh MAE).
 
-A **temporal convolutional network** had the lowest mean absolute error across 672 test hours (163.8 Wh). During the 52 high-load hours, **repeating the previous reading** beat every trained model.
-
-[![Forecast error across all hours and high-load hours. Lower is better.](https://raw.githubusercontent.com/shosseinj/probabilistic-load-forecasting/main/spiking/comparison.svg)](https://github.com/shosseinj/probabilistic-load-forecasting/tree/main/spiking)
+[![One-hour forecast MAE (Wh). Lines show the range across training seeds.](https://raw.githubusercontent.com/shosseinj/probabilistic-load-forecasting/main/spiking/comparison.svg)](https://github.com/shosseinj/probabilistic-load-forecasting/tree/main/spiking)
 
 [Study design](https://github.com/shosseinj/probabilistic-load-forecasting/tree/main/spiking) · [Hourly forecasts](https://github.com/shosseinj/probabilistic-load-forecasting/blob/main/spiking/forecasts.csv) · [Scores by seed](https://github.com/shosseinj/probabilistic-load-forecasting/blob/main/spiking/scores.csv) · [Prediction intervals](https://github.com/shosseinj/probabilistic-load-forecasting)
 
 <details>
-<summary>What changed when I replaced spikes with continuous activations?</summary>
+<summary>Spiking vs. continuous activations at 305 parameters</summary>
 
-Adding the previous reading as a shortcut reduced the spiking model’s mean absolute error from 204.1 to 181.2 Wh. I then compared two versions of the same 305-parameter network with that shortcut.
+Adding the previous reading as a shortcut reduced the spiking model’s MAE from 204.1 to 181.2 Wh. I then compared two versions of the same 305-parameter network with that shortcut.
 
 | Activation | All hours | High-load hours |
 | --- | ---: | ---: |
@@ -60,16 +56,20 @@ The benchmark reports CPU timing and spike activity. I plan to measure energy pe
 | [Predictive heating control](https://github.com/shosseinj/building-thermal-identification/tree/main/twin) | Rejecting a simulated 2.5 °C sensor bias kept the room closer to its target temperature but required more heating. [Controller trials](https://github.com/shosseinj/building-thermal-identification/blob/main/twin/runs.csv) |
 | [Thermal storage](https://github.com/shosseinj/pcm-testbench) | Shifting the simulated freezing interval by 2 °C barely changed the energy balance, yet discharge temperature RMSE rose from 0.19 to 1.00 °C. [C11 sensor replay](https://github.com/shosseinj/pcm-testbench/blob/main/logger/replay.c) |
 
+[Battery dispatch](https://github.com/shosseinj/risk-aware-battery-dispatch) · [Feeder coordination](https://github.com/shosseinj/distributed-energy-admm) · [Event-triggered sensing](https://github.com/shosseinj/event-triggered-hvac)
+
 ## Medical imaging
 
 At Sharif Clinic, I worked on [registering paired lung CT scans](https://github.com/shosseinj/lung_clinic_sharif) to quantify air trapping by lobe. Aligning the scans lets us compare the same lung regions at different stages of breathing.
 
-- **[Polyp segmentation](https://github.com/shosseinj/Convnext-unet)** · I compare ConvNeXt U-Net decoders trained on two datasets and evaluated on three external datasets. [Training protocol](https://github.com/shosseinj/Convnext-unet/blob/main/ABLATION_TRAINING_PROTOCOL.md) · [Dataset results](https://github.com/shosseinj/Convnext-unet/blob/main/all_dataset_eval_results.csv)
+- **[Polyp segmentation](https://github.com/shosseinj/Convnext-unet)** · I trained on Kvasir-SEG and CVC-ClinicDB. External Dice scores ranged from 0.775 on CVC-ColonDB to 0.899 on CVC-300 in the linked evaluation. [Training protocol](https://github.com/shosseinj/Convnext-unet/blob/main/ABLATION_TRAINING_PROTOCOL.md) · [Dataset results](https://github.com/shosseinj/Convnext-unet/blob/main/all_dataset_eval_results.csv)
 - **[Brain networks](https://github.com/shosseinj/morphometric-network-stability)** · A simulated scanner shift reversed a group difference. Adjusting for site recovered its direction each time I left one of four sites out. [Site-by-site results](https://github.com/shosseinj/morphometric-network-stability/blob/main/results/leave_site_out.csv)
 
 ## Decision support
 
-**[What happens when a shortlist gets shorter?](https://github.com/shosseinj/shosseinj/tree/main/research/fair-allocation)** Suppose a reviewer can usually read 40 of 200 requests but has time for only ten today. Across 250 simulations, lists balanced at 40 still had a **5.32 percentage point** average gap in group selection rates at ten. I used [dynamic programming](https://github.com/shosseinj/shosseinj/blob/main/research/fair-allocation/allocation.py) to enforce the constraint at 10, 20 and 40 places together.
+**[Shortlists under changing review capacity](https://github.com/shosseinj/shosseinj/tree/main/research/fair-allocation)**
+
+Across 250 simulated lists of 200 requests, group selection rates matched at 40 places but differed by **5.32 percentage points** on average among the first ten. I used [dynamic programming](https://github.com/shosseinj/shosseinj/blob/main/research/fair-allocation/allocation.py) to enforce the constraint at 10, 20 and 40 places together.
 
 <details>
 <summary>Reproduce the shortlist experiment with Python 3.12</summary>
@@ -89,7 +89,9 @@ python plot.py
 
 </details>
 
-**[Which alerts deserve a review slot?](https://github.com/shosseinj/ueba-alert-calibration)** I held the workload fixed at 1,866 reviews and let a peer comparison replace the last alert of the day. Detections of an unseen pattern rose from 2 to 31 out of 480, while total detections fell from 518 to 475 in [simulated trials](https://github.com/shosseinj/ueba-alert-calibration/blob/main/results/matched.csv).
+**[Alert ranking at a fixed workload](https://github.com/shosseinj/ueba-alert-calibration)**
+
+I held the workload fixed at 1,866 reviews and let a peer comparison replace the last alert of the day. Detections of an unseen pattern rose from 2 to 31 out of 480, while total detections fell from 518 to 475 in [simulated trials](https://github.com/shosseinj/ueba-alert-calibration/blob/main/results/matched.csv).
 
 ## Engineering
 
