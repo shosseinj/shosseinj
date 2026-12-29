@@ -3,9 +3,11 @@
 **AI researcher and electrical engineer** · PhD student at the University of Seville  
 [University email](mailto:seyjaf@alum.us.es) · [LinkedIn](https://www.linkedin.com/in/jafari-hossein/) · [Research code](https://github.com/shosseinj?tab=repositories)
 
-I work on spiking neural networks, medical imaging and building energy systems. I’ve also worked on FPGA video processing. I’m now studying the trade-off between forecast accuracy and energy per prediction.
+My research spans spiking neural networks, medical imaging and energy systems. I’m currently studying how much energy a small neural network needs to forecast the next hour of electricity use.
 
 [Publications](#publications) · [Forecasting](#neuromorphic-forecasting) · [Energy and control](#energy-and-control) · [Imaging](#medical-imaging) · [Decision support](#decision-support) · [Engineering](#engineering)
+
+[![Measured appliance energy and one-hour forecasts from a spiking network, with the final spikes of 16 neurons for each rolling window.](https://raw.githubusercontent.com/shosseinj/shosseinj/main/assets/load-and-spikes.svg)](https://github.com/shosseinj/probabilistic-load-forecasting/tree/main/spiking)
 
 ## Publications
 
@@ -23,7 +25,9 @@ I work on spiking neural networks, medical imaging and building energy systems. 
 
 ## Neuromorphic forecasting
 
-I used 24 hours of [appliance readings](https://doi.org/10.24432/C5VC8G) from one home to forecast the next hour. Across four weeks, the temporal convolutional network had the lowest MAE (163.8 Wh). During the 52 high-load hours, the previous reading was a better forecast than any of the six neural models (736.0 Wh MAE).
+The chart above shows one week of forecasts from a 16-neuron network. Each prediction uses the preceding 24 hours of [appliance readings](https://doi.org/10.24432/C5VC8G). The gap between the two curves on Saturday shows how easily a forecast can lag a sudden rise in demand.
+
+Across all four test weeks, a temporal convolutional network had the lowest MAE (163.8 Wh). During the 52 high-load hours, repeating the previous reading beat all six neural models (736.0 Wh MAE).
 
 [![One-hour forecast MAE (Wh). Lines show the range across training seeds.](https://raw.githubusercontent.com/shosseinj/probabilistic-load-forecasting/main/spiking/comparison.svg)](https://github.com/shosseinj/probabilistic-load-forecasting/tree/main/spiking)
 
@@ -45,9 +49,13 @@ This exploratory comparison covers one household and three training seeds. I ide
 
 </details>
 
-The benchmark reports CPU timing and spike activity. I plan to measure energy per forecast on the same GPU for each model, one prediction at a time. The [measurement script](https://github.com/shosseinj/probabilistic-load-forecasting/blob/main/spiking/energy.py) still needs hardware validation.
+The current runs record CPU timing and spike counts. My next step is to measure millijoules per forecast on the same GPU. The [measurement script](https://github.com/shosseinj/probabilistic-load-forecasting/blob/main/spiking/energy.py) still needs hardware validation.
 
 ## Energy and control
+
+[![Simulated import schedules for a microgrid and room temperatures during a 12-hour sensor fault.](https://raw.githubusercontent.com/shosseinj/shosseinj/main/assets/control-traces.svg)](https://github.com/shosseinj/shosseinj/blob/main/assets/figures.py)
+
+[Dispatch simulation](https://github.com/shosseinj/building-microgrid-mpc) · [Room simulation](https://github.com/shosseinj/building-thermal-identification/tree/main/twin) · [Plotting code](https://github.com/shosseinj/shosseinj/blob/main/assets/figures.py)
 
 | Experiment | What I found |
 | --- | --- |
@@ -85,6 +93,8 @@ python allocation.py
 python plot.py
 ```
 
+![Selection rate gaps across three review capacities.](https://raw.githubusercontent.com/shosseinj/shosseinj/main/research/fair-allocation/comparison.svg)
+
 [Summary](https://github.com/shosseinj/shosseinj/blob/main/research/fair-allocation/summary.csv) · [All trials](https://github.com/shosseinj/shosseinj/blob/main/research/fair-allocation/trials.csv) · [Solver tests](https://github.com/shosseinj/shosseinj/blob/main/research/fair-allocation/test_allocation.py)
 
 </details>
@@ -94,6 +104,8 @@ python plot.py
 I held the workload fixed at 1,866 reviews and let a peer comparison replace the last alert of the day. Detections of an unseen pattern rose from 2 to 31 out of 480, while total detections fell from 518 to 475 in [simulated trials](https://github.com/shosseinj/ueba-alert-calibration/blob/main/results/matched.csv).
 
 ## Engineering
+
+My earlier hardware work involved FPGA video processing with custom VGA and USB interfaces.
 
 - [Spiking vision](https://github.com/shosseinj/SNN-only-Convnext) · In follow-up ConvNeXt experiments, I compare two ways to classify an image using spike timing. One uses the first spike and the other combines spikes over time.
 - [Multi-camera inference](https://github.com/shosseinj/deepstream_mediamtx) · I batch frames from several cameras in NVIDIA DeepStream and deliver a separate WebRTC stream for each camera through MediaMTX.
